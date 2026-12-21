@@ -1,0 +1,775 @@
+/* Ammar Academy Live Sales Leaderboard — Brand & TV Screen Styles
+ *
+ * Brand tokens (exact values from logo Ammar academy 2-01 (2).png):
+ *   --aa-white  : #FFFFFF
+ *   --aa-navy   : #0E0F3B
+ *   --aa-orange : #F7931E
+ *
+ * Rules enforced across this stylesheet:
+ *  - No hue outside the three brand tokens (only opacity tints of navy/white,
+ *    plus an opacity tint of orange strictly for progress-bar tracks).
+ *  - No orange text on white anywhere.
+ *  - 1920x1080 base canvas scaled with viewport unit --u (1px at 1080p, 2px at 4K).
+ *  - No scrollbars, no cursor, no hover-only information.
+ */
+
+:root {
+  --aa-white: #FFFFFF;
+  --aa-navy: #0E0F3B;
+  --aa-orange: #F7931E;
+
+  /* Opacity tints of navy */
+  --aa-navy-04: rgba(14, 15, 59, 0.04);
+  --aa-navy-08: rgba(14, 15, 59, 0.08);
+  --aa-navy-12: rgba(14, 15, 59, 0.12);
+  --aa-navy-16: rgba(14, 15, 59, 0.16);
+  --aa-navy-45: rgba(14, 15, 59, 0.45);
+  --aa-navy-60: rgba(14, 15, 59, 0.6);
+  --aa-navy-72: rgba(14, 15, 59, 0.72);
+
+  /* Opacity tints of white (used on navy surfaces) */
+  --aa-white-14: rgba(255, 255, 255, 0.14);
+  --aa-white-24: rgba(255, 255, 255, 0.24);
+  --aa-white-78: rgba(255, 255, 255, 0.78);
+
+  /* Opacity tint of orange — bar tracks only */
+  --aa-orange-track: rgba(247, 147, 30, 0.18);
+
+  /* 1u = 1px at 1920x1080, 2px at 3840x2160 */
+  --u: min(calc(100vw / 1920), calc(100vh / 1080));
+
+  --font-display: "Inter Variable", "Noto Sans Arabic Variable", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  cursor: none;
+  user-select: none;
+}
+
+html,
+body,
+#root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--aa-white);
+  color: var(--aa-navy);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.aa-screen {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--aa-white);
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.aa-header {
+  flex: 0 0 calc(122 * var(--u));
+  display: flex;
+  align-items: stretch;
+  background: var(--aa-navy);
+  border-bottom: calc(4 * var(--u)) solid var(--aa-orange);
+}
+
+/* Logo sits top-left on pure white with clear space >= cap height of "ACADEMY" */
+.aa-header__logo-bay {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--aa-white);
+  padding: calc(14 * var(--u)) calc(28 * var(--u));
+}
+
+.aa-header__logo {
+  display: block;
+  height: calc(90 * var(--u));
+  width: auto;
+  object-fit: contain;
+}
+
+.aa-header__accent {
+  flex: 0 0 calc(6 * var(--u));
+  background: var(--aa-orange);
+}
+
+.aa-header__bar {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(32 * var(--u));
+  padding: 0 calc(44 * var(--u));
+  background: var(--aa-navy);
+  color: var(--aa-white);
+}
+
+.aa-header__title {
+  font-size: calc(46 * var(--u));
+  font-weight: 800;
+  letter-spacing: calc(-0.6 * var(--u));
+  line-height: 1;
+  color: var(--aa-white);
+  white-space: nowrap;
+}
+
+.aa-header__meta {
+  display: flex;
+  align-items: center;
+  gap: calc(20 * var(--u));
+  flex-shrink: 0;
+}
+
+.aa-header__period {
+  font-size: calc(25 * var(--u));
+  font-weight: 600;
+  color: var(--aa-white);
+  background: var(--aa-white-14);
+  border: calc(1.5 * var(--u)) solid var(--aa-white-24);
+  border-radius: calc(999 * var(--u));
+  padding: calc(10 * var(--u)) calc(24 * var(--u));
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.aa-header__updated {
+  font-size: calc(23 * var(--u));
+  font-weight: 500;
+  color: var(--aa-white-78);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Stale Banner ───────────────────────────────────────────────────────── */
+
+.aa-stale {
+  flex: 0 0 calc(42 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(12 * var(--u));
+  background: var(--aa-orange);
+  color: var(--aa-navy);
+  font-size: calc(22 * var(--u));
+  font-weight: 700;
+  padding: 0 calc(32 * var(--u));
+}
+
+.aa-stale__dot {
+  width: calc(11 * var(--u));
+  height: calc(11 * var(--u));
+  border-radius: 50%;
+  background: var(--aa-navy);
+  flex-shrink: 0;
+}
+
+.aa-stale__text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Main Board Area ────────────────────────────────────────────────────── */
+
+.aa-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(18 * var(--u));
+  padding: calc(20 * var(--u)) calc(44 * var(--u));
+  overflow: hidden;
+}
+
+.aa-main--podium-only {
+  justify-content: center;
+}
+
+/* ── Top-3 Podium ───────────────────────────────────────────────────────── */
+
+.aa-podium {
+  flex: 0 0 auto;
+  display: grid;
+  align-items: end;
+  gap: calc(28 * var(--u));
+  width: 100%;
+}
+
+.aa-podium--three {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr) minmax(0, 1fr);
+}
+
+.aa-podium--two {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+  max-width: calc(1280 * var(--u));
+  margin: 0 auto;
+}
+
+.aa-podium--one {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: calc(780 * var(--u));
+  margin: 0 auto;
+}
+
+.aa-podium--expanded .aa-podium-card--rank-1 {
+  height: calc(460 * var(--u));
+}
+
+.aa-podium--expanded .aa-podium-card--rank-2 {
+  height: calc(390 * var(--u));
+}
+
+.aa-podium--expanded .aa-podium-card--rank-3 {
+  height: calc(365 * var(--u));
+}
+
+.aa-podium__slot {
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+  will-change: transform;
+}
+
+.aa-podium__slot--elevated {
+  z-index: 20;
+}
+
+/* Position podium slots by rank while keeping React keys strictly on agent.id */
+.aa-podium--three .aa-podium__slot--pos-1 {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.aa-podium--three .aa-podium__slot--pos-2 {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.aa-podium--three .aa-podium__slot--pos-3 {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.aa-podium--two .aa-podium__slot--pos-2 {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.aa-podium--two .aa-podium__slot--pos-1 {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.aa-podium--one .aa-podium__slot--pos-1 {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.aa-podium-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--aa-white);
+  border: calc(2 * var(--u)) solid var(--aa-navy-12);
+  border-radius: calc(22 * var(--u));
+  overflow: hidden;
+  box-shadow: 0 calc(10 * var(--u)) calc(28 * var(--u)) var(--aa-navy-08);
+}
+
+.aa-podium-card--rank-1 {
+  height: calc(348 * var(--u));
+  border: calc(4 * var(--u)) solid var(--aa-orange);
+  box-shadow: 0 calc(16 * var(--u)) calc(40 * var(--u)) var(--aa-navy-12);
+}
+
+.aa-podium-card--rank-2 {
+  height: calc(292 * var(--u));
+}
+
+.aa-podium-card--rank-3 {
+  height: calc(274 * var(--u));
+}
+
+/* Brief orange highlight on overtaking podium card (overtaken card gets none) */
+.aa-podium-card--overtaking {
+  border: calc(4 * var(--u)) solid var(--aa-orange);
+  box-shadow: 0 calc(18 * var(--u)) calc(44 * var(--u)) var(--aa-navy-16);
+  animation: aa-overtake-pulse 1600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aa-podium-card--overtaking .aa-podium-card__band {
+  background: var(--aa-orange);
+}
+
+.aa-podium-card__band {
+  flex: 0 0 calc(9 * var(--u));
+  background: var(--aa-navy);
+}
+
+.aa-podium-card--rank-1 .aa-podium-card__band {
+  flex: 0 0 calc(14 * var(--u));
+  background: var(--aa-orange);
+}
+
+.aa-podium-card--rank-3 .aa-podium-card__band {
+  background: var(--aa-navy-72);
+}
+
+.aa-podium-card__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(18 * var(--u)) calc(26 * var(--u)) calc(20 * var(--u));
+}
+
+.aa-podium-card--rank-1 .aa-podium-card__body {
+  padding: calc(20 * var(--u)) calc(32 * var(--u)) calc(22 * var(--u));
+}
+
+.aa-podium-card__top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: calc(14 * var(--u));
+}
+
+.aa-podium-card__top > :first-child {
+  justify-self: start;
+}
+
+.aa-podium-card__top > :nth-child(2) {
+  justify-self: center;
+}
+
+.aa-podium-card__top > :last-child {
+  justify-self: end;
+}
+
+.aa-podium-card__rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(74 * var(--u));
+  height: calc(50 * var(--u));
+  padding: 0 calc(16 * var(--u));
+  border-radius: calc(14 * var(--u));
+  background: var(--aa-navy);
+  color: var(--aa-white);
+  font-size: calc(30 * var(--u));
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.aa-podium-card__rank--first {
+  min-width: calc(96 * var(--u));
+  height: calc(60 * var(--u));
+  padding: 0 calc(22 * var(--u));
+  background: var(--aa-orange);
+  color: var(--aa-navy);
+  font-size: calc(38 * var(--u));
+}
+
+.aa-podium-card__rank--overtaking {
+  background: var(--aa-orange);
+  color: var(--aa-navy);
+}
+
+/* ── Agent Avatar (Circular Photo + Initials Fallback) ──────────────────── */
+
+.aa-avatar {
+  position: relative;
+  border-radius: 50%;
+  background: var(--aa-navy);
+  color: var(--aa-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  font-weight: 700;
+  letter-spacing: calc(0.5 * var(--u));
+}
+
+.aa-avatar__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.aa-avatar__initials {
+  line-height: 1;
+}
+
+/* #1 Podium avatar: bold orange ring with crisp navy outer accent */
+.aa-avatar--podium-first {
+  width: calc(88 * var(--u));
+  height: calc(88 * var(--u));
+  font-size: calc(34 * var(--u));
+  border: calc(4.5 * var(--u)) solid var(--aa-orange);
+  box-shadow: 0 0 0 calc(2.5 * var(--u)) var(--aa-navy);
+}
+
+/* #2 and #3 Podium avatars: crisp navy ring */
+.aa-avatar--podium {
+  width: calc(70 * var(--u));
+  height: calc(70 * var(--u));
+  font-size: calc(26 * var(--u));
+  border: calc(3 * var(--u)) solid var(--aa-navy);
+}
+
+/* RankList row avatars (#4 onward): subtle navy ring */
+.aa-avatar--row {
+  width: calc(58 * var(--u));
+  height: calc(58 * var(--u));
+  font-size: calc(22 * var(--u));
+  border: calc(2.5 * var(--u)) solid var(--aa-navy-16);
+}
+
+.aa-avatar--row.aa-avatar--photo {
+  border-color: var(--aa-navy);
+}
+
+/* Overtaking avatar accent */
+.aa-avatar--overtaking:not(.aa-avatar--podium-first) {
+  border-color: var(--aa-orange);
+}
+
+.aa-podium-card__name {
+  width: 100%;
+  min-width: 0;
+  font-size: calc(42 * var(--u));
+  font-weight: 800;
+  line-height: 1.24;
+  color: var(--aa-navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+/* #1 name must be at least 72px at 1080p */
+.aa-podium-card__name--first {
+  font-size: calc(74 * var(--u));
+  line-height: 1.18;
+  letter-spacing: calc(-1 * var(--u));
+}
+
+.aa-podium-card__metric {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  align-self: center;
+  gap: calc(12 * var(--u));
+  padding: calc(8 * var(--u)) calc(24 * var(--u));
+  border-radius: calc(16 * var(--u));
+  background: var(--aa-navy-04);
+}
+
+/* #1 sales metric sits on orange fill with navy text — high contrast across the office */
+.aa-podium-card__metric--first {
+  background: var(--aa-orange);
+  padding: calc(10 * var(--u)) calc(34 * var(--u));
+}
+
+.aa-podium-card__count {
+  font-size: calc(54 * var(--u));
+  font-weight: 800;
+  line-height: 1;
+  color: var(--aa-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.aa-podium-card__count--first {
+  font-size: calc(68 * var(--u));
+}
+
+.aa-podium-card__label {
+  font-size: calc(25 * var(--u));
+  font-weight: 700;
+  color: var(--aa-navy-72);
+  text-transform: lowercase;
+}
+
+.aa-podium-card__metric--first .aa-podium-card__label {
+  color: var(--aa-navy);
+  font-size: calc(28 * var(--u));
+}
+
+/* ── Ranked List (Rank 4 onward) ────────────────────────────────────────── */
+
+.aa-rank-list-section {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(10 * var(--u));
+}
+
+.aa-rank-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+  min-height: 0;
+}
+
+.aa-rank-row {
+  position: relative;
+  z-index: 1;
+  height: calc(82 * var(--u));
+  display: grid;
+  grid-template-columns:
+    calc(78 * var(--u))
+    calc(58 * var(--u))
+    minmax(calc(340 * var(--u)), 1.35fr)
+    minmax(calc(240 * var(--u)), 1fr)
+    calc(230 * var(--u))
+    calc(48 * var(--u));
+  align-items: center;
+  gap: calc(22 * var(--u));
+  padding: 0 calc(26 * var(--u));
+  background: var(--aa-white);
+  border: calc(1.5 * var(--u)) solid var(--aa-navy-12);
+  border-radius: calc(16 * var(--u));
+  box-shadow: 0 calc(3 * var(--u)) calc(10 * var(--u)) var(--aa-navy-04);
+  will-change: transform;
+}
+
+/* Brief orange highlight on overtaking list row (overtaken row gets none) */
+.aa-rank-row--overtaking {
+  z-index: 20;
+  border: calc(3.5 * var(--u)) solid var(--aa-orange);
+  box-shadow: 0 calc(12 * var(--u)) calc(28 * var(--u)) var(--aa-navy-16);
+  animation: aa-overtake-pulse 1600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aa-rank-row__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(50 * var(--u));
+  border-radius: calc(12 * var(--u));
+  background: var(--aa-navy);
+  color: var(--aa-white);
+  font-size: calc(28 * var(--u));
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 400ms ease, color 400ms ease;
+}
+
+.aa-rank-row__badge--overtaking {
+  background: var(--aa-orange);
+  color: var(--aa-navy);
+}
+
+/* Agent names at least 40px at 1080p; never wrap */
+.aa-rank-row__name {
+  min-width: 0;
+  font-size: calc(40 * var(--u));
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--aa-navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.aa-rank-row__name--rtl {
+  text-align: right;
+}
+
+/* Count bar relative to leader (orange fill on orange-tint track only) */
+.aa-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.aa-bar__track {
+  width: 100%;
+  height: calc(22 * var(--u));
+  border-radius: calc(999 * var(--u));
+  background: var(--aa-orange-track);
+  overflow: hidden;
+}
+
+.aa-bar__fill {
+  height: 100%;
+  border-radius: calc(999 * var(--u));
+  background: var(--aa-orange);
+  transition: width 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Sales count at least 48px at 1080p */
+.aa-rank-row__metric {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: calc(10 * var(--u));
+  white-space: nowrap;
+}
+
+.aa-rank-row__count {
+  font-size: calc(48 * var(--u));
+  font-weight: 800;
+  line-height: 1;
+  color: var(--aa-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.aa-rank-row__label {
+  font-size: calc(23 * var(--u));
+  font-weight: 600;
+  color: var(--aa-navy-60);
+  text-transform: lowercase;
+}
+
+/* ── Movement Arrow ─────────────────────────────────────────────────────── */
+
+.aa-move {
+  width: calc(42 * var(--u));
+  height: calc(42 * var(--u));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.aa-move__icon {
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+  display: block;
+}
+
+.aa-move--same {
+  opacity: 0.45;
+}
+
+/* ── Auto-Paging Indicator (when rank 4+ > 1 page) ──────────────────────── */
+
+.aa-pager {
+  flex: 0 0 calc(28 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(16 * var(--u));
+}
+
+.aa-pager__text {
+  font-size: calc(20 * var(--u));
+  font-weight: 700;
+  color: var(--aa-navy-60);
+  font-variant-numeric: tabular-nums;
+}
+
+.aa-pager__dots {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+}
+
+.aa-pager__dot {
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  border-radius: 50%;
+  background: var(--aa-navy-16);
+}
+
+.aa-pager__dot--active {
+  width: calc(30 * var(--u));
+  border-radius: calc(999 * var(--u));
+  background: var(--aa-orange);
+}
+
+/* ── Empty State ────────────────────────────────────────────────────────── */
+
+.aa-empty {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(48 * var(--u));
+}
+
+.aa-empty__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(22 * var(--u));
+  padding: calc(64 * var(--u)) calc(96 * var(--u));
+  border: calc(2 * var(--u)) solid var(--aa-navy-12);
+  border-radius: calc(28 * var(--u));
+  background: var(--aa-white);
+  box-shadow: 0 calc(14 * var(--u)) calc(36 * var(--u)) var(--aa-navy-08);
+  text-align: center;
+}
+
+.aa-empty__mark {
+  width: calc(96 * var(--u));
+  height: calc(10 * var(--u));
+  border-radius: calc(999 * var(--u));
+  background: var(--aa-orange);
+}
+
+.aa-empty__title {
+  font-size: calc(56 * var(--u));
+  font-weight: 800;
+  color: var(--aa-navy);
+}
+
+.aa-empty__subtitle {
+  font-size: calc(30 * var(--u));
+  font-weight: 500;
+  color: var(--aa-navy-60);
+}
+
+/* ── Overtake Highlight Animation & Reduced Motion ──────────────────────── */
+
+@keyframes aa-overtake-pulse {
+  0% {
+    border-color: var(--aa-orange);
+    box-shadow: 0 calc(20 * var(--u)) calc(48 * var(--u)) var(--aa-navy-16);
+  }
+  70% {
+    border-color: var(--aa-orange);
+    box-shadow: 0 calc(14 * var(--u)) calc(34 * var(--u)) var(--aa-navy-12);
+  }
+  100% {
+    border-color: var(--aa-navy-12);
+    box-shadow: 0 calc(10 * var(--u)) calc(28 * var(--u)) var(--aa-navy-08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aa-bar__fill {
+    transition: none;
+  }
+
+  .aa-rank-row__badge {
+    transition: none;
+  }
+
+  .aa-podium-card--overtaking,
+  .aa-rank-row--overtaking {
+    animation: none;
+  }
+}

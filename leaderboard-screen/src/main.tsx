@@ -1,0 +1,12 @@
+import "@fontsource-variable/inter";
+import "@fontsource-variable/noto-sans-arabic";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { App } from "./App";
+import "./styles/brand.css";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
