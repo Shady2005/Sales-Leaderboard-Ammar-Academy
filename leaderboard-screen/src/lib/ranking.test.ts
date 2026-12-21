@@ -42,6 +42,29 @@ describe("ranking and formatting helpers", () => {
     expect(getInitials("Omar")).toBe("OM");
   });
 
+  it("ranks every active agent returned by the API without filtering out the Sales Team Leader", () => {
+    const sample = boardSample as LeaderboardPayload;
+    const withTeamLead = [
+      ...sample.agents,
+      {
+        id: "11111111-1111-4111-8111-111111111199",
+        name: "Gamal",
+        photo_url: null,
+        sales_count: 17,
+        last_sale_at: "2026-12-20T16:00:00Z",
+      },
+    ];
+    const ranked = rankAgents(withTeamLead);
+
+    expect(ranked).toHaveLength(sample.agents.length + 1);
+    expect(ranked[1]).toMatchObject({
+      rank: 2,
+      name: "Gamal",
+      photo_url: null,
+      sales_count: 17,
+    });
+  });
+
   it("formats period and Cairo updated time cleanly without currency or percentages", () => {
     expect(formatPeriod({ start: "2026-11-26", end: "2026-12-25" })).toBe("26 Nov – 25 Dec 2026");
     expect(formatPeriod({ start: "2026-12-26", end: "2027-01-25" })).toBe("26 Dec 2026 – 25 Jan 2027");
